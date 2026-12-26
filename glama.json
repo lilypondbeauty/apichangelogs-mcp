@@ -1,0 +1,24 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "lilypondbeauty"
+  ],
+  "name": "com.apichangelogs/ledger",
+  "description": "Free zero-auth remote MCP server for real-time AI model deprecation/sunset dates, hidden billing cliffs (>200k 2x jumps), repo model audits with shareable PR proof URLs, and official API changelogs across 15+ providers.",
+  "type": "mcp_server",
+  "transport": [
+    "http"
+  ],
+  "keywords": [
+    "mcp",
+    "llm",
+    "ai-models",
+    "deprecation",
+    "sunset",
+    "pricing",
+    "finops",
+    "changelog",
+    "api",
+    "audit"
+  ]
+}

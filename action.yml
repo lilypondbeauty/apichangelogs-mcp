@@ -1,0 +1,30 @@
+name: "ApiChangelogs Model Sunset & Billing Cliff Audit"
+description: "Scan repository files for retired/deprecated AI models and hidden >200k billing cliffs using ApiChangelogs.com (zero API key required)."
+author: "ApiChangelogs.com"
+branding:
+  icon: "alert-triangle"
+  color: "teal"
+inputs:
+  path:
+    description: "Directory to scan for AI model identifiers"
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the workflow on severity threshold: none | critical | warning"
+    required: false
+    default: "none"
+  project:
+    description: "Optional project name label for the permanent audit report"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - name: Run ApiChangelogs model audit
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.path }}" "--fail-on" "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.project }}" ]; then
+          ARGS+=("--project" "${{ inputs.project }}")
+        fi
+        python3 "${{ github.action_path }}/bin/apichangelogs-audit.py" "${ARGS[@]}"

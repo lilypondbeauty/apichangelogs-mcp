@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.apichangelogs/ledger",
+  "title": "ApiChangelogs — AI & Dev API Sunsets, Billing Cliffs & Changelogs",
+  "description": "Zero-auth AI model sunset dates, billing cliffs, repo audits, and official API changelogs.",
+  "version": "1.0.1",
+  "websiteUrl": "https://apichangelogs.com",
+  "repository": {
+    "url": "https://github.com/lilypondbeauty/apichangelogs-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://apichangelogs.com/mcp"
+    }
+  ]
+}
